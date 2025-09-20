@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>First-App_part-2</title>
+        <link rel="stylesheet" href="{%  static 'first_css/b.css' %}">
+    </head>
+    <body>
+        <h4>First-App_part-2</h4>
+        <h2>Name is {{context.name | capfirst}}</h2>
+        <h1>Last name is {{context.last_name}}</h1>
+        <h1>Likon is {{context.age}}</h1>
+        <h1>Likon lives in {{context.loc | length}}</h1>
+        <strong>Hobbies are</strong>
+        <ul>
+            {% for hobby in context.hobbie %}
+            <li>{{hobby}}</li>
+            {% endfor %}
+        </ul>
+        <p>{{context.name| title}} is
+            {% if context.gender == "M" %}
+            Male
+            {% elif context.gender == "F" %}
+            Female
+            {% else %}
+            None Binary
+            {% endif %}
+            <br><br>
+        </p>
+        <form action="#" method="post">
+            <fieldset style="color: blue;">
+                <h1>Login form</h1>
+
+                <label>Username</label><br>
+                <input type="text" name="name"
+                    placeholder="username"><br><br>
+
+                <label>Password</label><br>
+                <input type="password" placeholder="password"
+                    required><br><br>
+
+                <label>Email</label><br>
+                <input type="email" placeholder="email"><br><br>
+
+                <label>Male</label>
+                <input type="radio" name="Gender">
+                <label>Female</label>
+                <input type="radio" name="Gender"><br><br>
+
+                <label>Mobile</label><br>
+                <input type="number"><br>
+
+                <label>Time</label><br>
+                <input type="time"><br><br>
+
+                <label>Date of Birth</label><br>
+                <input type="datetime-local"><br><br>
+
+                <label>Color</label><br>
+                <input type="color"><br>
+
+                <input type="range"><br>
+
+                <label>Blue</label>
+                <input type="checkbox">
+                <label>Red</label>
+                <input type="checkbox"><br><br>
+
+                <label>Country</label><br>
+                <select>
+                    <option value="Bangladesh" selected>Bangladesh</option>
+                    <option value="India">India</option>
+                    <option value="Pakistan">Pakistan</option>
+                    <option value="Nepal">Nepal</option>
+                </select><br><br>
+
+                <button>Submit</button>
+
+            </fieldset>
+
+        </form>
+
+    </body>
+</html>
